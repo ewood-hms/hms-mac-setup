@@ -1,7 +1,7 @@
 # hms-mac-setup
 
 Fixes up a freshly set-up Mac: removes CrashPlan and Firefox (the broken
-Jamf-installed copies), then installs Firefox, Chrome, VLC, Zoom, Dropbox and
+Jamf-installed copies), then installs Firefox, Chrome, VLC, Zoom, Dropbox, Slack and
 CrashPlan straight from the vendors. Uses only what ships with macOS.
 
 ## How to use it (copy and paste)
@@ -44,7 +44,7 @@ You can run it again at any time. Apps that are already installed are skipped.
 |------|--------------|
 | `setup.sh`        | The one to run. Removes, then installs. |
 | `remove-apps.sh`  | Removes CrashPlan and Firefox, including Firefox profiles. |
-| `install-apps.sh` | Downloads, signature-checks and installs the six apps. |
+| `install-apps.sh` | Downloads, signature-checks and installs the seven apps. |
 
 Options for the scripts: `--dry-run` (report only) and, for `remove-apps.sh`,
 `--keep-profiles` (keep Firefox bookmarks and logins).
@@ -61,6 +61,7 @@ logged to `/var/log/mac-setup.log`.
 Tested on one Apple silicon Mac (ADE, "User Approved" MDM):
 - Remove CrashPlan, Firefox: works.
 - Install Firefox, VLC, CrashPlan: works.
+- **Slack:** just added, not yet tested.
 
 ## Known limits
 

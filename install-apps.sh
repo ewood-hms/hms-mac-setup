@@ -1,5 +1,5 @@
 #!/bin/bash
-# install-apps.sh - installs Firefox, Chrome, VLC, Zoom, Dropbox and CrashPlan.
+# install-apps.sh - installs Firefox, Chrome, VLC, Zoom, Dropbox, Slack and CrashPlan.
 # Downloads from the vendor, verifies the code signature (and Team ID where
 # known), installs with built-in tools, and logs. Safe to rerun: apps that are
 # already in /Applications are skipped.
@@ -32,6 +32,7 @@ CHROME_TEAM="EQHXZ8M8AV"
 ZOOM_TEAM="BJ4HAAB9B3"
 DROPBOX_TEAM="G7HH3F8CAK"
 VLC_TEAM="75GAHG3SZQ"
+SLACK_TEAM="BQR82RBBHL"
 ################################
 
 ARCH="$(uname -m)"
@@ -149,6 +150,7 @@ install_app "Chrome"    "https://dl.google.com/chrome/mac/universal/stable/GGRO/
 install_app "VLC"       "$(vlc_url)"                                                                  dmg "VLC.app" "$VLC_TEAM"
 install_app "Zoom"      "$ZOOM_URL"                                                                   pkg "zoom.us.app" "$ZOOM_TEAM"
 install_app "Dropbox"   "$DROPBOX_URL"                                                                dmg "Dropbox.app" "$DROPBOX_TEAM"
+install_app "Slack"     "https://slack.com/ssb/download-osx-universal"                                dmg "Slack.app" "$SLACK_TEAM"
 install_app "CrashPlan" "$CRASHPLAN_URL" "$CRASHPLAN_KIND" "CrashPlan.app" "$CRASHPLAN_TEAM_ID"
 
 log "--- Summary ---"
