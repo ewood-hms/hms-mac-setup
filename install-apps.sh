@@ -40,8 +40,8 @@ SKIPPED=""
 
 # Check a signed .app: valid signature, and Team ID matches if one is given.
 check_app() {
-  local app="$1" want="$2" got
-  codesign --verify --deep --strict "$app" >/dev/null 2>&1 || { log "  signature INVALID: $app"; return 1; }
+  local app="$1" want="$2" got err
+  err="$(codesign --verify --deep --strict "$app" 2>&1)" || { log "  signature INVALID: $app"; log "  codesign said: $err"; return 1; }
   got="$(codesign -dv "$app" 2>&1 | sed -n 's/^TeamIdentifier=//p')"
   log "  signed by Team ID: ${got:-none}"
   [ -n "$got" ] || return 1
