@@ -61,8 +61,6 @@ logged to `/var/log/mac-setup.log`.
 Tested on one Apple silicon Mac (ADE, "User Approved" MDM):
 - Remove CrashPlan, Firefox: works.
 - Install Firefox, VLC, CrashPlan: works.
-- **Not yet tested from scratch:** Chrome, Zoom, Dropbox (the test Mac already
-  had them). The Dropbox Apple silicon link is the likeliest to need a tweak.
 
 ## Known limits
 
