@@ -107,7 +107,16 @@ install_app() {
       hdiutil detach "$mnt" -quiet; FAILED="$FAILED $label"; rm -rf "$work"; return 1
     fi
     if ! check_app "$src" "$team"; then
-      hdiutil detach "$mnt" -quiet; FAILED="$FAILED $label"; rm -rf "$work"; return 1
+      # Some vendors (Dropbox) ship files with leftover Finder metadata that
+      # strict verification rejects. Retry on a clean copy with that stripped;
+      # the signature and Team ID must still pass on the clean copy.
+      log "$label: retrying check on a clean copy (stripping extended attributes)"
+      mkdir -p "$work/stage"
+      if ditto --noextattr --norsrc "$src" "$work/stage/$appname" && check_app "$work/stage/$appname" "$team"; then
+        src="$work/stage/$appname"
+      else
+        hdiutil detach "$mnt" -quiet; FAILED="$FAILED $label"; rm -rf "$work"; return 1
+      fi
     fi
     log "$label: copying to /Applications"
     ditto "$src" "$dest" || { log "$label: COPY FAILED"; hdiutil detach "$mnt" -quiet; FAILED="$FAILED $label"; rm -rf "$work"; return 1; }
